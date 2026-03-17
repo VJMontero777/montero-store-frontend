@@ -42,11 +42,11 @@ function AdminDashboard() {
   }, [navigate]);
 
   const cargarDatosDashboard = () => {
-    fetch('http://127.0.0.1:8000/admin/dashboard').then(res => res.json()).then(data => setKpis(data));
-    fetch('http://127.0.0.1:8000/admin/pedidos').then(res => res.json()).then(data => setPedidos(data.pedidos));
+    fetch('https://montero-store-backend.onrender.com/admin/dashboard').then(res => res.json()).then(data => setKpis(data));
+    fetch('https://montero-store-backend.onrender.com/admin/pedidos').then(res => res.json()).then(data => setPedidos(data.pedidos));
   };
-  const cargarUsuarios = () => fetch('http://127.0.0.1:8000/admin/usuarios').then(res => res.json()).then(data => setUsuarios(data.usuarios));
-  const cargarProductos = () => fetch('http://127.0.0.1:8000/productos').then(res => res.json()).then(data => setProductos(data.productos));
+  const cargarUsuarios = () => fetch('https://montero-store-backend.onrender.com/admin/usuarios').then(res => res.json()).then(data => setUsuarios(data.usuarios));
+  const cargarProductos = () => fetch('https://montero-store-backend.onrender.com/productos').then(res => res.json()).then(data => setProductos(data.productos));
 
   useEffect(() => {
     if (vistaActual === 'dashboard') cargarDatosDashboard();
@@ -90,7 +90,7 @@ function AdminDashboard() {
   // --- CRUD: PEDIDOS ---
   const cambiarEstadoPedido = async (id, estado) => {
     if (!window.confirm(`¿Marcar pedido #${id} como ${estado.toUpperCase()}?`)) return;
-    const res = await fetch(`http://127.0.0.1:8000/admin/pedidos/${id}/estado?nuevo_estado=${estado}`, { method: 'PUT' });
+    const res = await fetch(`https://montero-store-backend.onrender.com/admin/pedidos/${id}/estado?nuevo_estado=${estado}`, { method: 'PUT' });
     if (res.ok) { cargarDatosDashboard(); mostrarAlerta(`Pedido #${id} actualizado a ${estado}`); }
   };
 
@@ -99,11 +99,11 @@ function AdminDashboard() {
     e.preventDefault();
     try {
       if (editandoUsuario) {
-        const res = await fetch(`http://127.0.0.1:8000/admin/usuarios/${editandoUsuario}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nuevoUser) });
+        const res = await fetch(`https://montero-store-backend.onrender.com/admin/usuarios/${editandoUsuario}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nuevoUser) });
         if (res.ok) { mostrarAlerta("Usuario actualizado"); setNuevoUser({ nombre: '', correo: '', password: '', rol: 'alumno', estado: 'activo' }); setEditandoUsuario(null); cargarUsuarios(); } 
         else { const err = await res.json(); mostrarAlerta(`Error: ${err.detail}`, 'error'); }
       } else {
-        const res = await fetch('http://127.0.0.1:8000/admin/usuarios', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nuevoUser) });
+        const res = await fetch('https://montero-store-backend.onrender.com/admin/usuarios', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nuevoUser) });
         if (res.ok) { mostrarAlerta("Usuario creado"); setNuevoUser({ nombre: '', correo: '', password: '', rol: 'alumno', estado: 'activo' }); cargarUsuarios(); } 
         else { const err = await res.json(); mostrarAlerta(`Error: ${err.detail}`, 'error'); }
       }
@@ -114,12 +114,12 @@ function AdminDashboard() {
   const eliminarUsuario = async (id) => {
     if (!window.confirm("¿Seguro que deseas eliminar a este usuario?")) return;
     try {
-      const res = await fetch(`http://127.0.0.1:8000/admin/usuarios/${id}`, { method: 'DELETE' });
+      const res = await fetch(`https://montero-store-backend.onrender.com/admin/usuarios/${id}`, { method: 'DELETE' });
       if (res.ok) { cargarUsuarios(); mostrarAlerta("Usuario eliminado"); } else { const err = await res.json(); mostrarAlerta(err.detail, 'error'); }
     } catch (error) { mostrarAlerta("Error al eliminar.", 'error'); }
   };
-  const cambiarRolUsuario = async (id, rol) => { const res = await fetch(`http://127.0.0.1:8000/admin/usuarios/${id}/rol?nuevo_rol=${rol}`, { method: 'PUT' }); if (res.ok) { cargarUsuarios(); mostrarAlerta(`Rol cambiado a ${rol}`); } };
-  const cambiarEstadoUsuario = async (id, estadoActual) => { const nuevoEstado = estadoActual === 'activo' ? 'suspendido' : 'activo'; const res = await fetch(`http://127.0.0.1:8000/admin/usuarios/${id}/estado?nuevo_estado=${nuevoEstado}`, { method: 'PUT' }); if (res.ok) { cargarUsuarios(); mostrarAlerta(nuevoEstado === 'activo' ? 'Usuario Activado' : 'Usuario Suspendido', nuevoEstado === 'activo' ? 'exito' : 'error'); } };
+  const cambiarRolUsuario = async (id, rol) => { const res = await fetch(`https://montero-store-backend.onrender.com/admin/usuarios/${id}/rol?nuevo_rol=${rol}`, { method: 'PUT' }); if (res.ok) { cargarUsuarios(); mostrarAlerta(`Rol cambiado a ${rol}`); } };
+  const cambiarEstadoUsuario = async (id, estadoActual) => { const nuevoEstado = estadoActual === 'activo' ? 'suspendido' : 'activo'; const res = await fetch(`https://montero-store-backend.onrender.com/admin/usuarios/${id}/estado?nuevo_estado=${nuevoEstado}`, { method: 'PUT' }); if (res.ok) { cargarUsuarios(); mostrarAlerta(nuevoEstado === 'activo' ? 'Usuario Activado' : 'Usuario Suspendido', nuevoEstado === 'activo' ? 'exito' : 'error'); } };
 
   // --- CRUD: PRODUCTOS ---
   const manejarSubmitProducto = async (e) => {
@@ -127,10 +127,10 @@ function AdminDashboard() {
     const paqueteProducto = { nombre: nuevoProd.nombre, categoria: nuevoProd.categoria, descripcion: nuevoProd.descripcion, precio: parseFloat(nuevoProd.precio), imagen: nuevoProd.imagen, requisitos: { licencia: nuevoProd.licencia, so: nuevoProd.so, ram: nuevoProd.ram }, stock: parseInt(nuevoProd.stock, 10) };
     try {
       if (editando) {
-        const res = await fetch(`http://127.0.0.1:8000/admin/productos/${encodeURIComponent(editando)}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(paqueteProducto) });
+        const res = await fetch(`https://montero-store-backend.onrender.com/admin/productos/${encodeURIComponent(editando)}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(paqueteProducto) });
         if (res.ok) { mostrarAlerta("Software actualizado"); setNuevoProd({ nombre: '', categoria: 'Sistemas Operativos', descripcion: '', precio: '', imagen: '', licencia: 'Perpetua', so: '', ram: '', stock: '' }); setEditando(null); cargarProductos(); }
       } else {
-        const res = await fetch('http://127.0.0.1:8000/admin/productos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(paqueteProducto) });
+        const res = await fetch('https://montero-store-backend.onrender.com/admin/productos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(paqueteProducto) });
         if (res.ok) { mostrarAlerta("Software añadido"); setNuevoProd({ nombre: '', categoria: 'Sistemas Operativos', descripcion: '', precio: '', imagen: '', licencia: 'Perpetua', so: '', ram: '', stock: '' }); cargarProductos(); }
       }
     } catch (error) { mostrarAlerta("Error de conexión.", 'error'); }
@@ -139,7 +139,7 @@ function AdminDashboard() {
   const cancelarEdicion = () => { setNuevoProd({ nombre: '', categoria: 'Sistemas Operativos', descripcion: '', precio: '', imagen: '', licencia: 'Perpetua', so: '', ram: '', stock: '' }); setEditando(null); };
   const eliminarProducto = async (nombre) => {
     if (!window.confirm(`¿Eliminar "${nombre}"?`)) return;
-    try { const res = await fetch(`http://127.0.0.1:8000/admin/productos/${encodeURIComponent(nombre)}`, { method: 'DELETE' }); if (res.ok) { cargarProductos(); mostrarAlerta("Software eliminado", "error"); } } catch (error) { mostrarAlerta("Error al eliminar.", 'error'); }
+    try { const res = await fetch(`https://montero-store-backend.onrender.com/admin/productos/${encodeURIComponent(nombre)}`, { method: 'DELETE' }); if (res.ok) { cargarProductos(); mostrarAlerta("Software eliminado", "error"); } } catch (error) { mostrarAlerta("Error al eliminar.", 'error'); }
   };
 
   const btnStyle = (vista) => ({ background: vistaActual === vista ? '#1e293b' : 'transparent', color: vistaActual === vista ? 'white' : '#94a3b8', border: 'none', padding: '12px 20px', borderRadius: '8px', textAlign: 'left', cursor: 'pointer', fontWeight: 'bold', borderLeft: vistaActual === vista ? '4px solid #00aeff' : '4px solid transparent' });

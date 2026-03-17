@@ -37,12 +37,12 @@ function Checkout() {
     };
 
     try {
-      const resPedido = await fetch('http://127.0.0.1:8000/pedidos', {
+      const resPedido = await fetch('https://montero-store-backend.onrender.com/pedidos', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datosPedido)
       });
       
       if (resPedido.ok) {
-        const resPreferencia = await fetch('http://127.0.0.1:8000/crear-preferencia', {
+        const resPreferencia = await fetch('https://montero-store-backend.onrender.com/crear-preferencia', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datosPedido)
         });
         const dataPreferencia = await resPreferencia.json();

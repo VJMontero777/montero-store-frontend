@@ -44,7 +44,7 @@ function Catalogo() {
   }, [busqueda, precioMaximo, categoriasSel, marcasSel, soSel]);
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/productos')
+    fetch('https://montero-store-backend.onrender.com/productos')
       .then(res => res.json())
       .then(data => setProductos(data.productos))
       .catch(err => console.error("Error conectando al backend:", err))

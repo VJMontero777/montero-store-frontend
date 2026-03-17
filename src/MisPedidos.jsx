@@ -18,7 +18,7 @@ function MisPedidos() {
     setUsuario(user);
 
     // 2. Le pedimos a Python únicamente las facturas de este usuario
-    fetch(`http://127.0.0.1:8000/mis-pedidos/${user.id_usuario}`)
+    fetch(`https://montero-store-backend.onrender.com/mis-pedidos/${user.id_usuario}`)
       .then(res => res.json())
       .then(data => setPedidos(data.mis_pedidos))
       .catch(err => console.error("Error trayendo historial:", err));

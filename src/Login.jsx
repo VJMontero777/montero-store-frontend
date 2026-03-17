@@ -9,7 +9,7 @@ function Login() {
   const manejarLogin = async (e) => {
     e.preventDefault();
     try {
-      const respuesta = await fetch('http://127.0.0.1:8000/login', {
+      const respuesta = await fetch('https://montero-store-backend.onrender.com/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ correo, password })

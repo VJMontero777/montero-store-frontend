@@ -12,7 +12,7 @@ function DetalleProducto() {
   // 🧠 EFECTO: EJECUTA EL ALGORITMO CUANDO CARGA EL PRODUCTO
   useEffect(() => {
     if (producto) {
-      fetch('http://127.0.0.1:8000/productos')
+      fetch('https://montero-store-backend.onrender.com/productos')
         .then(res => res.json())
         .then(data => {
           // Algoritmo de Filtrado Basado en Contenido (Content-Based Filtering)
